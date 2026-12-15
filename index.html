@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Akademik 9D</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0b1020;
+    --panel: #141c30;
+    --card: #18233a;
+    --text: #f4f6ff;
+    --muted: #8995ad;
+    --accent: #7567ff;
+    --border: rgba(255,255,255,.07);
+}
+
+body.light {
+    --bg: #f2f4fb;
+    --panel: #ffffff;
+    --card: #ffffff;
+    --text: #192139;
+    --muted: #778099;
+    --border: #e6e9f2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: .3s;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: var(--panel);
+    padding: 28px 20px;
+    border-right: 1px solid var(--border);
+    position: fixed;
+    height: 100vh;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 45px;
+}
+
+.logo span { color: var(--accent); }
+
+.menu-title {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    margin: 25px 10px 12px;
+    letter-spacing: 1.5px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px;
+    margin-bottom: 7px;
+    border-radius: 10px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.menu a:hover, .menu a.active {
+    background: rgba(117,103,255,.15);
+    color: var(--accent);
+}
+
+.profile {
+    position: absolute;
+    bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg,#7567ff,#23b9d6);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+/* MAIN */
+main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 35px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+.topbar h2 { font-size: 22px; }
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-btn {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.welcome {
+    background: linear-gradient(120deg,#6556e9,#287fc9);
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 27px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome h1 { font-size: 28px; margin-bottom: 12px; }
+.welcome p { font-size: 14px; opacity: .85; line-height: 1.7; }
+
+.welcome .welcome-icon {
+    position: absolute;
+    right: 50px;
+    top: 20px;
+    font-size: 110px;
+    opacity: .13;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat {
+    padding: 22px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.stat i { color: var(--accent); font-size: 20px; margin-bottom: 17px; }
+.stat h2 { font-size: 25px; margin-bottom: 5px; }
+.stat p { font-size: 12px; color: var(--muted); }
+
+/* SUBJECTS */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.section-header h2 { font-size: 19px; }
+
+.search {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 12px 15px;
+    border-radius: 11px;
+    color: var(--text);
+    outline: none;
+    width: 240px;
+}
+
+.search:focus { border-color: var(--accent); }
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 17px;
+}
+
+.subject-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: .25s;
+    min-height: 165px;
+}
+
+.subject-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 30px rgba(0,0,0,.15);
+}
+
+.subject-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    margin-bottom: 19px;
+}
+
+.subject-card h3 { font-size: 13px; line-height: 1.5; margin-bottom: 8px; }
+.subject-card p { color: var(--muted); font-size: 11px; }
+.arrow { float: right; color: var(--muted); }
+
+/* FOOTER */
+footer {
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.modal-content h2 { margin: 15px 0 10px; }
+.modal-content p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+.close {
+    margin-top: 23px;
+    padding: 12px 25px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px) {
+    .subjects { grid-template-columns: repeat(3,1fr); }
+}
+
+@media(max-width:800px) {
+    .sidebar { width: 70px; padding: 25px 10px; }
+    .logo { font-size: 0; text-align: center; }
+    .logo span { font-size: 20px; }
+    .menu a { justify-content: center; font-size: 0; }
+    .menu a i { font-size: 17px; }
+    .menu-title, .profile div:last-child { display: none; }
+    main { margin-left: 70px; width: calc(100% - 70px); padding: 25px 18px; }
+    .subjects { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:500px) {
+    .stats { grid-template-columns: 1fr; }
+    .subjects { grid-template-columns: 1fr; }
+    .section-header { align-items: flex-start; flex-direction: column; }
+    .search { width: 100%; }
+    .welcome h1 { font-size: 21px; }
+    .welcome .welcome-icon { right: 15px; font-size: 75px; }
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+<aside class="sidebar">
+    <div class="logo">ACADEMY<span>9D.</span></div>
+    <div class="menu-title">MENU UTAMA</div>
+    <nav class="menu">
+        <a class="active" onclick="showHome()"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-book"></i> Mata Pelajaran</a>
+        <a onclick="showInfo('Tentang Dashboard','Dashboard Akademik Kelas 9D merupakan pusat akses mata pelajaran.')"><i class="fa-solid fa-circle-info"></i> Tentang</a>
+    </nav>
+    <div class="menu-title">AKUN</div>
+    <nav class="menu">
+        <a onclick="showInfo('Profil Kelas','Kelas 9D | Tahun Akademik 2026/2027')"><i class="fa-solid fa-user"></i> Profil</a>
+    </nav>
+    <div class="profile">
+        <div class="avatar">9D</div>
+        <div><b style="font-size:13px">Kelas 9D</b><p style="font-size:10px;color:var(--muted)">Academic Portal</p></div>
+    </div>
+</aside>
+
+<main>
+    <div class="topbar">
+        <div><p style="font-size:11px;color:var(--muted);margin-bottom:7px">ACADEMIC PORTAL / 9D</p><h2>Dashboard</h2></div>
+        <div class="top-actions">
+            <span id="clock" style="font-size:12px;color:var(--muted)"></span>
+            <button class="icon-btn" onclick="toggleTheme()" title="Ganti tema"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+        </div>
+    </div>
+
+    <section class="welcome">
+        <h1>Welcome to Class 9D! 👋</h1>
+        <p>Selamat datang di pusat pembelajaran digital kelas 9D.<br>Semua mata pelajaran tersedia dalam satu dashboard.</p>
+        <i class="fa-solid fa-graduation-cap welcome-icon"></i>
+    </section>
+
+    <section class="stats">
+        <div class="stat"><i class="fa-solid fa-book-open"></i><h2>14</h2><p>Total Mata Pelajaran</p></div>
+        <div class="stat"><i class="fa-solid fa-users"></i><h2>9D</h2><p>Kelas Akademik</p></div>
+        <div class="stat"><i class="fa-solid fa-calendar-check"></i><h2>2026/27</h2><p>Tahun Akademik</p></div>
+    </section>
+
+    <section id="subjects">
+        <div class="section-header">
+            <div><h2>Mata Pelajaran</h2><p style="color:var(--muted);font-size:12px;margin-top:7px">Pilih mata pelajaran untuk melihat detail.</p></div>
+            <input type="text" class="search" id="searchInput" placeholder="Cari mata pelajaran..." oninput="searchSubjects()">
+        </div>
+        <div class="subjects" id="subjectGrid"></div>
+    </section>
+
+    <footer>© 2026 ACADEMY 9D • Student Learning Dashboard<br><br>Designed for Class 9D</footer>
+</main>
+</div>
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+    <div class="modal-content">
+        <div class="subject-icon" id="modalIcon" style="margin:auto;background:rgba(117,103,255,.15);color:#897dff"><i class="fa-solid fa-book"></i></div>
+        <h2 id="modalTitle">Mata Pelajaran</h2>
+        <p id="modalDesc">Detail mata pelajaran.</p>
+        <button class="close" onclick="closeModal()">Tutup</button>
+    </div>
+</div>
+
+<script>
+const subjects = [
+    {name:"Bahasa Indonesia", icon:"fa-book", color:"#f97316"},
+    {name:"Bahasa Inggris", icon:"fa-language", color:"#3b82f6"},
+    {name:"Basa Sunda dan Karawitan", icon:"fa-music", color:"#eab308"},
+    {name:"Ilmu Pengetahuan Sosial", icon:"fa-earth-asia", color:"#22c55e"},
+    {name:"Informatika", icon:"fa-code", color:"#8b5cf6"},
+    {name:"IPA Biologi", icon:"fa-dna", color:"#10b981"},
+    {name:"IPA Fisika", icon:"fa-atom", color:"#06b6d4"},
+    {name:"IPA Kimia", icon:"fa-flask", color:"#ec4899"},
+    {name:"JOY", icon:"fa-heart", color:"#f43f5e"},
+    {name:"Matematika", icon:"fa-calculator", color:"#6366f1"},
+    {name:"Pendidikan Agama", icon:"fa-hands-praying", color:"#d97706"},
+    {name:"Pendidikan Pancasila", icon:"fa-landmark", color:"#ef4444"},
+    {name:"PJOK", icon:"fa-futbol", color:"#14b8a6"},
+    {name:"Seni Budaya", icon:"fa-palette", color:"#a855f7"}
+];
+
+function renderSubjects(data) {
+    const grid = document.getElementById("subjectGrid");
+    grid.innerHTML = "";
+    if(data.length === 0) {
+        grid.innerHTML = "<p style='color:var(--muted)'>Mata pelajaran tidak ditemukan.</p>";
+        return;
+    }
+    data.forEach(subject => {
+        const card = document.createElement("div");
+        card.className = "subject-card";
+        card.innerHTML = `
+            <div class="subject-icon" style="background:${subject.color}20;color:${subject.color}"><i class="fa-solid ${subject.icon}"></i></div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+            <h3>${subject.name}</h3>
+            <p>Class 9D • Mata Pelajaran</p>
+        `;
+        card.onclick = () => showInfo(subject.name,
+            "Mata pelajaran " + subject.name + " untuk kelas 9D. Kamu dapat menggunakan widget ini sebagai tempat akses materi, tugas, catatan, dan informasi pembelajaran.");
+        grid.appendChild(card);
+    });
+}
+
+function searchSubjects() {
+    const keyword = document.getElementById("searchInput").value.toLowerCase();
+    renderSubjects(subjects.filter(subject => subject.name.toLowerCase().includes(keyword)));
+}
+
+function showInfo(title,description) {
+    document.getElementById("modalTitle").innerText = title;
+    document.getElementById("modalDesc").innerText = description;
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() { document.getElementById("modal").style.display = "none"; }
+function closeOutside(event) { if(event.target.id === "modal") closeModal(); }
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+    const icon = document.getElementById("themeIcon");
+    icon.className = document.body.classList.contains("light") ? "fa-solid fa-sun" : "fa-solid fa-moon";
+}
+
+function updateClock() {
+    const now = new Date();
+    document.getElementById("clock").innerText = now.toLocaleDateString("id-ID", {
+        day:"numeric", month:"short", year:"numeric"
+    }) + " • " + now.toLocaleTimeString("id-ID", {hour:"2-digit", minute:"2-digit"});
+}
+
+function showHome() { window.scrollTo({top:0,behavior:"smooth"}); }
+
+renderSubjects(subjects);
+updateClock();
+setInterval(updateClock,1000);
+</script>
+</body>
+</html>
